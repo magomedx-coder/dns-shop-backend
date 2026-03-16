@@ -1,6 +1,5 @@
 ﻿from datetime import datetime
-
-from sqlalchemy import DateTime, ForeignKey, Integer, Numeric, String, Text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -33,6 +32,8 @@ class Product(Base):
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
 
     category: Mapped["Category"] = relationship(back_populates="products")
+
+    __table_args__ = (CheckConstraint("price > 0", name="product_price_positive"),) 
 
 
 class CartItem(Base):
